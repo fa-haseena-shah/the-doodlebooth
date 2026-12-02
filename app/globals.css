@@ -1,2 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+    --font-cd-cursive: var(--font-family-cedarville), var(--font-mono);
+    --font-send-flowers: var(--font-family-send-flowers), var(--font-mono);
+    --font-inter: var(--font-family-inter), var(--font-sans);
+    --font-fa: var(--font-family-fa), var(--font-sans);
+
+    --color-eggshell: oklch(93.6% 0.009 100);
+}
