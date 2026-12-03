@@ -22,12 +22,9 @@ export default function Home() {
         <div className="relative mx-auto w-full max-w-[380px]">
           <HeroIllustration />
 
-          <div className="absolute top-[5%] -left-[5%] z-10 flex w-[35%] flex-col gap-5">
+          <div className="absolute top-[8%] left-[-5%] z-10 flex w-[35%] flex-col gap-5">
             <Button className="w-full" onClick={() => router.push("/booth")}>
-              TAKE
-            </Button>
-            <Button className="w-full" onClick={() => router.push("/upload")}>
-              UPLOAD
+              start
             </Button>
           </div>
         </div>
