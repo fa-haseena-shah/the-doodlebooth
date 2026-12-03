@@ -1,7 +1,6 @@
 # Doodle Booth 
 
-Passion project I've been meaning to do forever! 
+Passion project I've been meaning to do forever! Currently a WIP, but...
 
-Although it is still a WIP, the site is available to view here: 
+https://github.com/user-attachments/assets/689667b4-c22e-47ea-95eb-adbca8201738
 
-Also, do ignore any bugs for now (:
