@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-// Match your exported animation's proportions (width / height).
-const ART = { width: 576, height: 1040 };
+const ART = { width: 1080, height: 1620 };
 
 export function HeroIllustration() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -44,8 +43,8 @@ export function HeroIllustration() {
         poster="/hero/illustration-poster.png"
         aria-hidden
       >
-        <source src="/hero/illustration.webm" type="video/webm" />
-        <source src="/hero/illustration.mp4" type="video/mp4" />
+        <source src="/assets/illustration.webm" type="video/webm" />
+        <source src="/assets/illustration.mp4" type="video/mp4" />
       </video>
     </div>
   );

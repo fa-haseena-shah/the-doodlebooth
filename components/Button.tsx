@@ -7,7 +7,7 @@ export default function Button({className = '', children, ...props}: ButtonProps
     <button
       className={`bg-eggshell border-2 rounded-sm border-stone-800 p-3 cursor-pointer object-contain md:object-cover ${className}`}
       {...props}>
-      <div className='font-fa text-[12px] [-webkit-text-stroke:1px_#292524] tracking-[4px] lg:text-[15px] '>
+      <div className='font-fa text-[12px] [-webkit-text-stroke:1px_#292524] tracking-[4px] lg:text-[13px] '>
         {children}
       </div>
     </button>
