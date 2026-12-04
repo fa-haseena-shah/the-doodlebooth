@@ -1,4 +1,5 @@
 import type { ColorMode } from "./composeStrip";
+import { DoodleIcon, BoilFilter } from '@oreo-design/doodle-icons'
 
 type Props = {
   stripCount: number;
@@ -7,29 +8,28 @@ type Props = {
   onColorMode: (m: ColorMode) => void;
   canStart: boolean;
   onStart: () => void;
-  disabled?: boolean; // locks the dial and switch (e.g. during countdown)
+  disabled?: boolean;
 };
 
-// Needle points left; positive = rotates up, negative = rotates down
 const NEEDLE_ANGLE: Record<number, number> = { 1: 35, 2: 0, 3: -35 };
 
 export default function BoothControls({ stripCount, onStripCount, colorMode, onColorMode, canStart, onStart, disabled }: Props) {
-  const label = "text-sm tracking-wide";
+  const label = "text-[10px] tracking-wide sm:text-xs";
 
   return (
-    <div className="mt-8 grid grid-cols-3 items-start justify-items-center gap-4">
-      {/* dial: click to cycle 1 -> 2 -> 3 */}
+    <div className="mt-8 grid grid-cols-3 items-start justify-items-center gap-2 sm:gap-4">
       <div className="flex flex-col items-center gap-5">
-        <div className="relative">
-          <span className="absolute -left-4 -top-1 text-sm font-bold">1</span>
-          <span className="absolute -left-5 top-1/2 -translate-y-1/2 text-sm font-bold">2</span>
-          <span className="absolute -bottom-1 -left-4 text-sm font-bold">3</span>
+        <div className="relative flex h-20 items-center justify-center">
+          <span className="absolute -left-4 -top-1 text-xs font-mono font-bold sm:text-sm">1</span>
+          <span className="absolute -left-5 top-1/2 -translate-y-1/2 text-xs font-mono font-bold sm:text-sm">2</span>
+          <span className="absolute -bottom-1 -left-4 text-xs font-mono font-bold sm:text-sm">3</span>
           <button
             type="button"
+            style={{ filter: 'url(#boil)' }}
             disabled={disabled}
             onClick={() => onStripCount(stripCount === 3 ? 1 : stripCount + 1)}
             aria-label={`Photos per strip: ${stripCount}. Press to change.`}
-            className="relative size-[78px] cursor-pointer rounded-full border-2 border-stone-800 bg-eggshell disabled:opacity-50"
+            className="relative size-16 -rotate-[1deg] cursor-pointer rounded-[49%_51%_50%_48%] border-4 border-stone-800 bg-eggshell shadow-[2px_3px_0_#292524] transition-transform hover:rotate-0 disabled:cursor-not-allowed disabled:opacity-50 sm:size-[78px]"
           >
             <span
               className="absolute right-1/2 top-1/2 h-[3px] w-[40%] origin-right rounded bg-stone-800 transition-transform duration-200"
@@ -40,43 +40,41 @@ export default function BoothControls({ stripCount, onStripCount, colorMode, onC
         <span className={label}>choose strip</span>
       </div>
 
-      {/* switch: left = color, right = black & white */}
       <div className="flex flex-col items-center gap-5">
-        <button
-          type="button"
-          role="switch"
-          aria-checked={colorMode === "bw"}
-          aria-label="Black and white"
-          disabled={disabled}
-          onClick={() => onColorMode(colorMode === "bw" ? "color" : "bw")}
-          className="relative h-[52px] w-[112px] cursor-pointer border-2 border-stone-800 bg-white shadow-[4px_4px_0_0_#292524] disabled:opacity-50"
-        >
-          <span
-            className={`absolute left-[6px] top-[6px] size-[36px] border-2 border-stone-800 bg-eggshell transition-transform duration-200 ${
-              colorMode === "bw" ? "translate-x-[60px]" : ""
-            }`}
-          />
-        </button>
+        <div className="flex h-20 items-center justify-center">
+          <button
+            type="button"
+            style={{ filter: 'url(#boil)' }}
+            role="switch"
+            aria-checked={colorMode === "bw"}
+            aria-label="Black and white color mode"
+            disabled={disabled}
+            onClick={() => onColorMode(colorMode === "bw" ? "color" : "bw")}
+            className="relative h-11 w-[88px] -rotate-[0.5deg] cursor-pointer rounded-[5px_3px_6px_4px] border-3 border-stone-800 bg-eggshell shadow-[4px_4px_0_#292524] transition-transform hover:rotate-0 disabled:cursor-not-allowed disabled:opacity-50 sm:h-[52px] sm:w-[112px]"
+          >
+            <span
+              className={`absolute left-[6px] top-[5px] size-8 rounded-[4px_6px_3px_5px] border-3 border-stone-800 bg-white shadow-[1px_1px_0_#292524] transition-transform duration-200 sm:top-[6px] sm:size-[36px] ${
+                colorMode === "bw" ? "translate-x-[44px] sm:translate-x-[60px]" : ""
+              }`}
+            />
+          </button>
+        </div>
         <span className={label}>color mode</span>
       </div>
 
-      {/* push to start (two buttons like a real booth; both start) */}
       <div className="flex flex-col items-center gap-5">
-        <div className="flex gap-2">
-          {[0, 1].map((i) => (
-            <button
-              key={i}
-              type="button"
-              disabled={!canStart}
-              onClick={onStart}
-              aria-label="Start"
-              aria-hidden={i === 1}
-              tabIndex={i === 1 ? -1 : 0}
-              className="size-[42px] cursor-pointer border-2 border-stone-800 bg-eggshell shadow-[0_4px_0_0_#292524] active:translate-y-[3px] active:shadow-none disabled:opacity-50"
-            />
-          ))}
+        <div className="flex h-20 items-center justify-center">
+          <button
+            type="button"
+            disabled={!canStart}
+            onClick={onStart}
+            aria-label="Start capturing"
+            className="grid size-20 shrink-0 cursor-pointer place-items-center p-0 transition-transform active:translate-y-[3px] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <DoodleIcon name="camera" boilId="boil" size={70} />
+          </button>
         </div>
-        <span className={label}>push to start</span>
+        <span className={label}>start capturing</span>
       </div>
     </div>
   );

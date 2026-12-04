@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@oreo-design/doodle-icons": "^0.3.2",
     "@rc-component/form": "^1.8.6",
     "next": "16.4.6",
     "react": "19.3.0",

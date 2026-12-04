@@ -1,21 +1,25 @@
 "use client";
 
 import { useRef, useState } from "react";
+import type { ChangeEvent } from "react";
 import Image from "next/image";
 import Webcam from "react-webcam";
+import { BoilFilter } from '@oreo-design/doodle-icons'
 import Button from "@/components/Button";
 import BoothControls from "./BoothControls";
-import { composeStrip, type ColorMode } from "./composeStrip";
+import { useRouter } from "next/navigation";
+import { composeWithFrame, FRAMES, type ColorMode } from "./composeStrip";
+import { saveStrip } from "./stripStorage";
 
 type Mode = "take" | "upload";
-// idle -> setup -> (capturing) -> result
-type Phase = "idle" | "setup" | "capturing" | "result";
+type Phase = "idle" | "setup" | "capturing" | "processing";
 
-const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export default function Booth() {
   const webcamRef = useRef<Webcam>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const router = useRouter();
 
   const [mode, setMode] = useState<Mode>("take");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -24,9 +28,10 @@ export default function Booth() {
   const [cameraReady, setCameraReady] = useState(false);
   const [count, setCount] = useState<number | null>(null);
   const [message, setMessage] = useState<string | null>(null);
-  const [stripUrl, setStripUrl] = useState<string | null>(null);
 
-  const showCamera = mode === "take" && (phase === "setup" || phase === "capturing");
+  const showCamera =
+    mode === "take" &&
+    (phase === "setup" || phase === "capturing" || phase === "processing");
   const canStart = phase === "setup" && (mode === "upload" || cameraReady);
 
   function choose(next: Mode) {
@@ -37,18 +42,22 @@ export default function Booth() {
   }
 
   function reset() {
+    setMode("take");
     setPhase("idle");
-    setStripUrl(null);
     setMessage(null);
     setCameraReady(false);
+    setCount(null);
   }
 
   async function finish(photos: string[]) {
     try {
-      setStripUrl(await composeStrip(photos, colorMode));
-      setPhase("result");
-    } catch {
-      setMessage("Something went wrong making your strip. Please try again.");
+      const result = await composeWithFrame(photos, FRAMES[stripCount], colorMode)
+      saveStrip(result);
+      reset();
+      router.push("/voila");
+    } catch (error) {
+      console.error("Could not create or save the photo strip.", error);
+      setMessage("sorry, the machine broke went printing your strip. please try again (its free).");
       setPhase("setup");
     }
   }
@@ -57,139 +66,189 @@ export default function Booth() {
     if (!canStart) return;
     setMessage(null);
 
-    // Upload: the file picker must open from a click, so we open it right here
     if (mode === "upload") {
-      fileInputRef.current?.click();
+      const fileInput = fileInputRef.current;
+      if (!fileInput) {
+        setMessage("file picker is unavailable...please try again.");
+        return;
+      }
+      fileInput.click();
       return;
     }
 
-    // Take: countdown + snap for each frame
     setPhase("capturing");
+    setCount(null);
     const shots: string[] = [];
-    for (let i = 0; i < stripCount; i++) {
-      for (let n = 3; n > 0; n--) {
-        setCount(n);
-        await wait(1000);
-      }
-      setCount(null);
-      const shot = webcamRef.current?.getScreenshot();
-      if (shot) shots.push(shot);
-      await wait(400); // beat to change pose
-    }
 
-    if (shots.length < stripCount) {
-      setMessage("The camera hiccuped. Please try again.");
+    try {
+      for (let photoIndex = 0; photoIndex < stripCount; photoIndex++) {
+        for (let remaining = 3; remaining > 0; remaining--) {
+          setCount(remaining);
+          await wait(1000);
+        }
+
+        setCount(null);
+        const shot = webcamRef.current?.getScreenshot();
+        if (shot) shots.push(shot);
+
+        if (photoIndex < stripCount - 1) {
+          await wait(400);
+        }
+      }
+    } catch (error) {
+      console.error("Could not capture a photo.", error);
+      setCount(null);
+      setMessage("something went wrong with the camera.");
       setPhase("setup");
       return;
     }
+
+    if (shots.length !== stripCount) {
+      setMessage("camera could not capture you! please try again.");
+      setPhase("setup");
+      return;
+    }
+    setPhase("processing");
     await finish(shots);
   }
 
-  async function handleFiles(e: React.ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(e.target.files ?? []);
-    e.target.value = ""; // lets the same files be picked again later
+  async function handleFiles(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
     if (files.length === 0) return;
 
     if (files.length !== stripCount) {
-      setMessage(`Please pick exactly ${stripCount} photo${stripCount > 1 ? "s" : ""}.`);
+      setMessage(`you can choose ${stripCount} photo${stripCount === 1 ? "" : "s"}.`);
       return;
     }
-    const urls = files.map((f) => URL.createObjectURL(f));
-    await finish(urls);
-    urls.forEach((u) => URL.revokeObjectURL(u));
+
+    const urls = files.map((file) => URL.createObjectURL(file));
+    setPhase("processing");
+    try {
+      await finish(urls);
+    } finally {
+      urls.forEach((url) => URL.revokeObjectURL(url));
+    }
   }
 
   return (
-    <div className="mx-auto w-full max-w-[440px] px-4">
-      {/* frame: sized like your drawing so the percentages below line up */}
-      <div className="relative w-full" style={{ aspectRatio: "430 / 542" }}>
-        <div className="flex justify-center align-middle relative m-auto w-100%">
-            <div className="absolute top-screen-top left-screen-left overflow-hidden z-10 ">
-            </div>
-            <div id="countdown" className="countdown" aria-live="polite"></div>
-            <Image className="pointer-events-none object-fill" width={500} height={500} src="/assets/camera-frame.png" alt="Camera frame"></Image>
-        </div>
-
-        {/* the screen: everything that changes lives in here */}
-        <div className="absolute left-[5.1%] top-[-5%] z-10 flex h-[93%] w-[90%] items-center justify-center overflow-hidden">
-          {phase === "idle" && (
-            <div className="flex flex-col gap-4">
-              <Button onClick={() => choose("take")}>START</Button>
-              <Button onClick={() => choose("upload")}>UPLOAD</Button>
-            </div>
-          )}
-
+    <div className="mx-auto w-full max-w-[560px] px-4">
+      <BoilFilter id="boil" />
+      <div className="relative mx-auto w-full" style={{ aspectRatio: "401 / 420" }}>
+        <div className="absolute left-[20.4%] top-[11.9%] z-0 flex h-[77%] w-[61.7%] items-center justify-center overflow-hidden bg-[#ebe9e4]">
           {showCamera && (
-            <>
-              <Webcam
-                ref={webcamRef}
-                audio={false}
-                mirrored
-                screenshotFormat="image/jpeg"
-                screenshotQuality={0.92}
-                videoConstraints={{ facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } }}
-                onUserMedia={() => setCameraReady(true)}
-                onUserMediaError={() => {
-                  setMessage("Couldn't open the camera. Check permissions, or try Upload.");
-                  reset();
-                }}
-                className={`absolute inset-0 size-full object-cover ${colorMode === "bw" ? "grayscale" : ""}`}
-              />
-              {!cameraReady && <p className="relative px-6 text-center">Allow camera access to begin…</p>}
-              <div
-                aria-live="polite"
-                className="absolute inset-0 grid place-items-center text-9xl font-bold text-white drop-shadow-lg"
-              >
-                {count}
-              </div>
-            </>
+            <Webcam
+              ref={webcamRef}
+              audio={false}
+              mirrored
+              screenshotFormat="image/jpeg"
+              screenshotQuality={0.92}
+              videoConstraints={{
+                facingMode: "user",
+                width: { ideal: 1280 },
+                height: { ideal: 960 },
+              }}
+              onUserMedia={() => {
+                setCameraReady(true);
+                setMessage(null);
+              }}
+              onUserMediaError={() => {
+                setCameraReady(false);
+                setCount(null);
+                setMessage(
+                  "you denied camera access and want to use the camera? ;)",
+                );
+                setPhase("idle");
+              }}
+              className={`absolute inset-0 h-full w-full object-cover ${
+                colorMode === "bw" ? "grayscale" : ""
+              }`}
+            />
           )}
 
-          {phase === "setup" && mode === "upload" && (
-            <p className="px-8 text-center">
-              Choose your strip size and color mode, then push start to pick {stripCount} photo
-              {stripCount > 1 ? "s" : ""}.
+          {phase === "idle" && (
+            <div className="relative z-10 flex flex-col gap-5">
+              <Button
+                onClick={() => choose("take")}
+                className="min-w-36"
+              >
+                TAKE
+              </Button>
+              <Button
+                onClick={() => choose("upload")}
+                className="min-w-36"
+              >
+                UPLOAD
+              </Button>
+            </div>
+          )}
+
+          {phase === "setup" && mode === "take" && !cameraReady && (
+            <p className="relative z-10 px-4 text-center">
+              allow camera access to begin…
             </p>
           )}
 
-          {phase === "result" && stripUrl && (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={stripUrl} alt="Your photo strip" className="max-h-full max-w-full object-contain p-3" />
+          {phase === "setup" && mode === "upload" && (
+            <p className="relative z-10 px-4 text-center">
+              make your selections, then press start to choose {stripCount} photo
+              {stripCount === 1 ? "" : "s"}.
+            </p>
+          )}
+
+          {phase === "capturing" && count !== null && (
+            <div
+              aria-live="assertive"
+              aria-atomic="true"
+              className="relative z-10 text-7xl font-bold text-white drop-shadow-[0_2px_8px_#000]"
+            >
+              {count}
+            </div>
+          )}
+
+          {phase === "processing" && (
+            <p className="relative z-10 bg-eggshell/90 px-3 py-2 text-center">
+              printing your photo strip…
+            </p>
           )}
 
           {message && (
-            <p role="alert" className="absolute inset-x-4 bottom-3 bg-eggshell p-2 text-center text-sm">
+            <p
+              role="alert"
+              className="absolute inset-x-1 bottom-1 z-10 bg-eggshell/95 p-2 text-center text-xs"
+            >
               {message}
             </p>
           )}
         </div>
+
+        <Image
+          src="/assets/camera-frame.png"
+          width={1001}
+          height={1020}
+          alt=""
+          className="pointer-events-none absolute inset-0 z-20 h-full w-full object-fill"
+        />
       </div>
 
-      {phase === "result" && stripUrl ? (
-        <div className="mt-8 flex flex-wrap justify-center gap-4">
-          <a
-            href={stripUrl}
-            download="doodlebooth-strip.jpg"
-            className="cursor-pointer rounded-sm border-2 border-stone-800 bg-eggshell p-3 text-sm tracking-[4px]"
-          >
-            SAVE
-          </a>
-          <Button onClick={() => { /* TODO: go to the doodle request form */ }}>DOODLE IT</Button>
-          <Button onClick={reset}>AGAIN</Button>
-        </div>
-      ) : (
-        <BoothControls
-          stripCount={stripCount}
-          onStripCount={setStripCount}
-          colorMode={colorMode}
-          onColorMode={setColorMode}
-          canStart={canStart}
-          onStart={start}
-          disabled={phase === "capturing"}
-        />
-      )}
+      <BoothControls
+        stripCount={stripCount}
+        onStripCount={setStripCount}
+        colorMode={colorMode}
+        onColorMode={setColorMode}
+        canStart={canStart}
+        onStart={start}
+        disabled={phase === "capturing" || phase === "processing"}
+      />
 
-      <input ref={fileInputRef} type="file" accept="image/*" multiple hidden onChange={handleFiles} />
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        onChange={handleFiles}
+      />
     </div>
   );
 }

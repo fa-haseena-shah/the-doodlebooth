@@ -8,6 +8,7 @@ import BtmNav from "@/components/BtmNav";
 import { HeroIllustration } from "@/components/HeroIllustration";
 import LinkItem from "@/components/LinkItem";
 import { useRouter } from "next/navigation";
+import { BoilFilter } from "@oreo-design/doodle-icons";
 
 export default function Home() {
   const router = useRouter();
@@ -15,6 +16,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col flex-1 items-center justify-center ml-8 font-sans">
+      <BoilFilter id="boil" />
       <main className="">
         <div className="mt-25 mb-8">
           <DbTitle />

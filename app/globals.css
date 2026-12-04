@@ -7,27 +7,4 @@
     --font-fa: var(--font-family-fa), var(--font-sans);
 
     --color-eggshell: oklch(93.6% 0.009 100);
-
-    --screen-top: 30%;
-    --screen-left: 50%;
-}
-
-/* credits: yuvikasai (https://github.com/yuvikasai/photobooth)*/
-.countdown {
-  position: absolute;
-  top: var(--screen-top);
-  left: var(--screen-left);
-  width: 500px;
-  height: 500px;
-  display: grid;
-  place-items: center;
-  z-index: 2;
-  font-family: var(--font-fa);
-  font-size: clamp(56px, 12vw, 96px);
-  font-weight: 700;
-  color: #fff;
-  text-shadow: 0 0 12px rgba(0,0,0,.95), 0 0 24px rgba(0,0,0,.75);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .12s ease;
 }

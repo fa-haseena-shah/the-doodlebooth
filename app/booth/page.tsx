@@ -1,9 +1,7 @@
 'use client';
 
 import Booth from "@/components/Booth";
-import Button from "@/components/Button";
 import { DbTitle } from "@/components/DbTitle";
-import Link from "next/link";
 
 export default function Home() {
   return (

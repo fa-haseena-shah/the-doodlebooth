@@ -1,6 +1,6 @@
 export type ColorMode = "color" | "bw";
 
-// Strip layout, in canvas pixels
+// strip layout
 const SLOT_W = 520;
 const SLOT_H = 390; // 4:3 slots
 const PAD = 40;
@@ -18,7 +18,6 @@ function loadImage(src: string): Promise<HTMLImageElement> {
   });
 }
 
-// Draw an image so it fills the box and crops the overflow (like object-cover)
 function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
   const scale = Math.max(w / img.width, h / img.height);
   const sw = w / scale;
@@ -26,7 +25,7 @@ function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: numb
   ctx.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 2, sw, sh, x, y, w, h);
 }
 
-// Done per pixel because ctx.filter isn't reliable in Safari
+// per pixel because ctx.filter isn't reliable in all browsers
 function toGrayscale(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) {
   const data = ctx.getImageData(x, y, w, h);
   const px = data.data;
@@ -37,7 +36,7 @@ function toGrayscale(ctx: CanvasRenderingContext2D, x: number, y: number, w: num
   ctx.putImageData(data, x, y);
 }
 
-/** Takes photo URLs (data URLs or object URLs) and returns the finished strip as a JPEG data URL. */
+// takes photo URLs and returns the finished strip as a JPEG data URL
 export async function composeStrip(photos: string[], colorMode: ColorMode): Promise<string> {
   const images = await Promise.all(photos.map(loadImage));
 
@@ -65,5 +64,41 @@ export async function composeStrip(photos: string[], colorMode: ColorMode): Prom
   const date = new Date().toLocaleDateString();
   ctx.fillText(`doodlebooth · ${date}`, canvas.width / 2, canvas.height - PAD - FOOTER / 2 + 10);
 
+  return canvas.toDataURL("image/jpeg", 0.92);
+}
+
+type Slot = { x: number; y: number; w: number; h: number };
+type FrameDef = { src: string; width: number; height: number; slots: Slot[] };
+
+export const FRAMES: Record<number, FrameDef> = {
+  1: { src: "/assets/frame-1.png", width: 600, height: 700, slots: [{ x: 40, y: 40, w: 520, h: 520 }] },
+  2: { src: "/assets/frame-2.png", width: 600, height: 1008, slots: [
+    { x: 48, y: 48, w: 504, h: 383 }, { x: 48, y: 449, w: 504, h: 384 } ] },
+  3: { src: "/assets/frame-3.png", width: 600, height: 1415, slots: [
+    { x: 48, y: 48, w: 504, h: 379 }, { x: 48, y: 452, w: 504, h: 380 }, { x: 48, y: 858, w: 504, h: 381 } ] },
+};
+
+export async function composeWithFrame(photos: string[], frame: FrameDef, colorMode: ColorMode) {
+  const [imgs, frameImg] = await Promise.all([
+    Promise.all(photos.map(loadImage)),
+    loadImage(frame.src),
+  ]);
+
+  const canvas = document.createElement("canvas");
+  canvas.width = frame.width;
+  canvas.height = frame.height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas not supported");
+
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  imgs.forEach((img, i) => {
+    const s = frame.slots[i];
+    drawCover(ctx, img, s.x, s.y, s.w, s.h);
+    if (colorMode === "bw") toGrayscale(ctx, s.x, s.y, s.w, s.h);
+  });
+
+  ctx.drawImage(frameImg, 0, 0, frame.width, frame.height);
   return canvas.toDataURL("image/jpeg", 0.92);
 }
