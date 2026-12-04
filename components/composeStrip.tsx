@@ -68,7 +68,7 @@ export async function composeStrip(photos: string[], colorMode: ColorMode): Prom
 }
 
 type Slot = { x: number; y: number; w: number; h: number };
-type FrameDef = { src: string; width: number; height: number; slots: Slot[] };
+export type FrameDef = { src: string; width: number; height: number; slots: Slot[] };
 
 export const FRAMES: Record<number, FrameDef> = {
   1: { src: "/assets/frame-1.png", width: 600, height: 700, slots: [{ x: 40, y: 40, w: 520, h: 520 }] },

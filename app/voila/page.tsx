@@ -1,6 +1,7 @@
 "use client";
 
 import { DbTitle } from "@/components/DbTitle";
+import { Header } from "@/components/Header";
 import Voila from "@/components/Voila";
 
 export default function Page() {
@@ -10,6 +11,9 @@ export default function Page() {
         <header className="flex justify-center pt-4">
           <DbTitle size="small" />
         </header>
+        <div>
+          <Header title="nice snap!" />
+        </div>
         <div className="py-6">
           <Voila />
         </div>

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@source inline("animate-[fade-in_1s_ease-in-out]");
+@source inline("animate-[fade-in-down_1s_ease-in-out]");
+
 @theme inline {
     --font-cd-cursive: var(--font-family-cedarville), var(--font-mono);
     --font-send-flowers: var(--font-family-send-flowers), var(--font-mono);
@@ -7,4 +10,31 @@
     --font-fa: var(--font-family-fa), var(--font-sans);
 
     --color-eggshell: oklch(93.6% 0.009 100);
+}
+
+@keyframes print-strip-slide-down {
+    from {
+        transform: translateY(-8%);
+    }
+
+    34% {
+        transform: translateY(2%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+[data-twe-animation-init][data-twe-animation="[slide-down-in-out]"] {
+    animation-name: print-strip-slide-down;
+    animation-duration: 1.5s;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-twe-animation-init][data-twe-animation="[slide-down-in-out]"] {
+        animation: none;
+    }
 }

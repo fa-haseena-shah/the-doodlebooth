@@ -52,7 +52,7 @@ export default function Booth() {
   async function finish(photos: string[]) {
     try {
       const result = await composeWithFrame(photos, FRAMES[stripCount], colorMode)
-      saveStrip(result);
+      saveStrip(result, stripCount);
       reset();
       router.push("/voila");
     } catch (error) {
@@ -156,7 +156,7 @@ export default function Booth() {
                 setCameraReady(false);
                 setCount(null);
                 setMessage(
-                  "you denied camera access and want to use the camera? ;)",
+                  "you denied camera access? :p",
                 );
                 setPhase("idle");
               }}
@@ -168,15 +168,15 @@ export default function Booth() {
 
           {phase === "idle" && (
             <div className="relative z-10 flex flex-col gap-5">
-              <Button
+              <Button variant="secondary"
                 onClick={() => choose("take")}
-                className="min-w-36"
+                className="min-w-40"
               >
                 TAKE
               </Button>
-              <Button
+              <Button variant="secondary"
                 onClick={() => choose("upload")}
-                className="min-w-36"
+                className="min-w-40"
               >
                 UPLOAD
               </Button>

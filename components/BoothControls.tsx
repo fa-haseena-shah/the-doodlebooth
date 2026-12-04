@@ -37,7 +37,7 @@ export default function BoothControls({ stripCount, onStripCount, colorMode, onC
             />
           </button>
         </div>
-        <span className={label}>choose strip</span>
+        <span className={label}>choose no. of photos</span>
       </div>
 
       <div className="flex flex-col items-center gap-5">
@@ -50,12 +50,18 @@ export default function BoothControls({ stripCount, onStripCount, colorMode, onC
             aria-label="Black and white color mode"
             disabled={disabled}
             onClick={() => onColorMode(colorMode === "bw" ? "color" : "bw")}
-            className="relative h-11 w-[88px] -rotate-[0.5deg] cursor-pointer rounded-[5px_3px_6px_4px] border-3 border-stone-800 bg-eggshell shadow-[4px_4px_0_#292524] transition-transform hover:rotate-0 disabled:cursor-not-allowed disabled:opacity-50 sm:h-[52px] sm:w-[112px]"
+            className={`relative h-11 w-[88px] -rotate-[0.5deg] cursor-pointer rounded-[5px_3px_6px_4px] border-3 border-stone-800 shadow-[4px_4px_0_#292524] transition-transform hover:rotate-0 disabled:cursor-not-allowed disabled:opacity-50 sm:h-[52px] sm:w-[112px]`}
           >
             <span
               className={`absolute left-[6px] top-[5px] size-8 rounded-[4px_6px_3px_5px] border-3 border-stone-800 bg-white shadow-[1px_1px_0_#292524] transition-transform duration-200 sm:top-[6px] sm:size-[36px] ${
                 colorMode === "bw" ? "translate-x-[44px] sm:translate-x-[60px]" : ""
               }`}
+              style={{
+                background:
+                  colorMode === "color"
+                    ? "linear-gradient(135deg, #f8c7d8 0%, #f9e6a8 25%, #cde9d2 50%, #c9def8 75%, #e2d0f4 100%)"
+                    : undefined,
+              }}
             />
           </button>
         </div>
