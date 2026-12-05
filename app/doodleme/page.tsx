@@ -4,7 +4,6 @@ import BtmNav from "@/components/BtmNav";
 import { DbTitle } from "@/components/DbTitle";
 import DoodleRequestForm from "@/components/DoodleRequestForm";
 import { Header } from "@/components/Header";
-import LinkItem from "@/components/LinkItem";
 import { BoilFilter } from "@oreo-design/doodle-icons";
 
 export default function Home() {
@@ -26,7 +25,6 @@ export default function Home() {
         </section>
         <DoodleRequestForm />
         <BtmNav />
-        <LinkItem />
       </main>
     </div>
   );

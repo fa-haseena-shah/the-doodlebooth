@@ -6,9 +6,9 @@ import { DbTitle } from "@/components/DbTitle";
 import Button from "@/components/Button";
 import BtmNav from "@/components/BtmNav";
 import { HeroIllustration } from "@/components/HeroIllustration";
-import LinkItem from "@/components/LinkItem";
 import { useRouter } from "next/navigation";
 import { BoilFilter } from "@oreo-design/doodle-icons";
+import LinkItem from "@/components/LinkItem";
 
 export default function Home() {
   const router = useRouter();

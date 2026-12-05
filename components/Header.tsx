@@ -1,13 +1,22 @@
-type HeaderProps = {
-  title: string
-}
+import type { ReactNode } from "react";
 
-export const Header = ({ title }: HeaderProps) => {
+type HeaderProps = {
+  title: string;
+  align?: "left" | "center";
+  icon?: ReactNode;
+};
+
+export const Header = ({ title, align = "center", icon }: HeaderProps) => {
   return (
-    <div className="flex justify-center align-middle text-center">
-        <h1 className='font-fa text-xl md:text-2xl lg:text-2xl text-stone-800 [-webkit-text-stroke:0.8px_#292524] tracking-[1px] mt-13'>
-            {title}
-        </h1>
+    <div
+      className={`mt-13 flex items-center gap-3 ${
+        align === "left" ? "justify-start text-left" : "justify-center text-center"
+      }`} style={{ filter: 'url(#boil)' }}
+    >
+      {icon}
+      <h1 className="font-fa text-xl tracking-[1px] text-stone-800 [-webkit-text-stroke:0.8px_#292524] md:text-2xl lg:text-2xl">
+        {title}
+      </h1>
     </div>
-  )
-}
+  );
+};

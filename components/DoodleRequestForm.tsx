@@ -5,7 +5,7 @@ import type {
   TextareaHTMLAttributes,
 } from "react";
 import Button from "@/components/Button";
-import Image from "next/image";
+import Link from "next/link";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
@@ -87,6 +87,24 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
               className={`${fieldClassName} resize-y`}
             />
           </Field>
+        </div>
+
+        <div className="flex items-start gap-3 font-inter text-xs leading-relaxed sm:text-sm">
+          <Field name="consent" initialValue={false} valuePropName="checked">
+            <input
+              id="doodle-consent"
+              type="checkbox"
+              required
+              className="mt-1 size-4 shrink-0 accent-stone-800"
+            />
+          </Field>
+          <div>
+            <label htmlFor="doodle-consent">
+              Do you consent to the artist viewing your photo for the purpose of
+              doodling it?
+            </label>{" "}
+            (<Link href="/policy" className="underline underline-offset-2">Read privacy policy</Link>)
+          </div>
         </div>
 
         <Button>request doodle</Button>

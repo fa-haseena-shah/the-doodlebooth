@@ -5,11 +5,11 @@ export default function LinkItem() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex flex-col items-center justify-between p-4 text-stone-800 font-inter underline font-light tracking-[2px]">
+    <nav className="flex flex-col items-center justify-between p-4 mb-5 text-stone-300 underline font-fa font-medium tracking-[1px]">
         <div>
             <span>
-                <ul className="flex gap-6">
-                    <Link href="/policy">privacy policy </Link>
+                <ul className="flex gap-2">
+                    Done by: <Link href="https://www.linkedin.com/in/haseena-shah-1a0a11444/">Haseena Shah</Link>
                 </ul>
             </span>
         </div>

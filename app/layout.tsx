@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${cdCursive.variable} ${sendFlowers.variable} ${inter.variable} ${faFont.variable} h-full antialiased`}
     >
       <head>
-        <title>Doodle Booth | Get Doodled or Photoboothed...Or Do Both!</title>
+        <title>DoodleBooth | Get Doodled or Photoboothed...Or Do Both!</title>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body className="min-h-full flex flex-col bg-[#F5F4EC]">{children}</body>
