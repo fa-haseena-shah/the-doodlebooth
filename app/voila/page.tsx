@@ -11,8 +11,8 @@ export default function Page() {
         <header className="flex justify-center pt-4">
           <DbTitle size="small" />
         </header>
-        <div>
-          <Header title="nice snap!" />
+        <div className="mt-5 mb-10">
+          <Header title="nice snap!"/>
         </div>
         <div className="py-6">
           <Voila />

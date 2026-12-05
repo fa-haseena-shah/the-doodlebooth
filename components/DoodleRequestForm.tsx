@@ -54,7 +54,7 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
       >
         <div className="space-y-2">
           <label htmlFor="doodle-name" className="block font-inter text-l font-semibold sm:text-l">
-              <span aria-hidden="true">*</span> your name,
+              <span aria-hidden="true">*</span> Your name,
           </label>
           <Field name="name">
             <Input id="doodle-name" required autoComplete="name" className={fieldClassName} />
@@ -63,7 +63,7 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
 
         <div className="space-y-2">
           <label htmlFor="doodle-email" className="block font-inter text-l font-semibold sm:text-l">
-            <span aria-hidden="true">*</span> your email address,
+            <span aria-hidden="true">*</span> Your email address,
           </label>
           <Field name="email">
             <Input
@@ -78,7 +78,7 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
 
         <div className="space-y-2">
           <label htmlFor="doodle-notes" className="block font-inter text-l font-semibold sm:text-l">
-            any notes?
+            Any notes?
           </label>
           <Field name="notes">
             <Textarea

@@ -19,8 +19,8 @@ export default function Home() {
           <Header title="happy to doodle for you!" />
           <div className="my-5 space-y-6 text-center">
             <p>
-              kindly fill out this form if you’d like to get your photobooth strip doodled!
-              it can take up to <strong>2 days for your strip to be delivered</strong> (via email) ♥
+              Kindly fill out this form if you’d like to get your photobooth strip doodled!
+              It can take up to <strong>2 days for your strip to be delivered</strong> (via email) ♥
             </p>
           </div>
         </section>
