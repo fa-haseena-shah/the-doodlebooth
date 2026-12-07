@@ -172,7 +172,7 @@ export default function Voila() {
 
       if (canShareFile) {
         try {
-          await navigator.share({ files: [file], title: "DoodleBooth photo strip" });
+          await navigator.share({ files: [file], title: "Do you think I should get this doodled?" });
           return;
         } catch (error) {
           if (error instanceof Error && error.name === "AbortError") return;
