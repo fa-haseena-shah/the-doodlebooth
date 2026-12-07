@@ -11,6 +11,9 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 - Get a hand-drawn version back in a day or two,
 - Complete mobile-responsiveness
 
+## Demo
+[https://the-doodlebooth.vercel.app/](https://the-doodlebooth.vercel.app/)
+
 ## Built With
 * [![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white)](#)
 * [![React](https://img.shields.io/badge/React-%2320232a.svg?logo=react&logoColor=%2361DAFB)](#)
@@ -18,9 +21,6 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 * [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-%2338B2AC.svg?logo=tailwind-css&logoColor=white)](#)
 * [![Postgres](https://img.shields.io/badge/Postgres-%23316192.svg?logo=postgresql&logoColor=white)](#)
 * [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=fff)](#)
-
-## Demo
-[https://the-doodlebooth.vercel.app/](https://the-doodlebooth.vercel.app/)
 
 ## Getting Started
 To get a local copy up and running, follow these simple steps.
