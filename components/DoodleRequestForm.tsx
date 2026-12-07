@@ -1,4 +1,7 @@
+"use client";
+
 import Form, { Field } from "@rc-component/form";
+import { useRef, useState } from "react";
 import type {
   InputHTMLAttributes,
   MouseEventHandler,
@@ -6,6 +9,9 @@ import type {
 } from "react";
 import Button from "@/components/Button";
 import Link from "next/link";
+import { supabase } from "@/lib/supabase/client";
+import { STRIP_STORAGE_KEY } from "./stripStorage";
+import { sendEmail } from "@/app/actions/sendEmail";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
@@ -20,12 +26,137 @@ const Textarea = ({ value = "", ...props }: TextareaProps) => (
 
 const fieldClassName =
   "w-full border-2 border-stone-800 bg-transparent px-3 py-2 font-inter text-l sm:text-lg";
+const MAX_STRIP_SIZE = 5 * 1024 * 1024;
+const EMAIL_PATTERN = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+type DoodleRequestValues = Record<string, unknown>;
 
 type DoodleRequestFormProps = {
   onStarClick?: MouseEventHandler<HTMLButtonElement>;
 };
 
 const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
+  const [submissionMessage, setSubmissionMessage] = useState<string | null>(null);
+  const submittingRef = useRef(false);
+
+  async function submitRequest(values: DoodleRequestValues) {
+    if (submittingRef.current || isSubmitted) return;
+    setSubmissionMessage(null);
+
+    const name = typeof values.name === "string" ? values.name.trim() : "";
+    const email = typeof values.email === "string" ? values.email.trim() : "";
+    const note = typeof values.notes === "string" ? values.notes.trim() : "";
+
+    if (!name || name.length > 60) {
+      setSubmissionMessage("Enter your name (up to 60 characters).");
+      return;
+    }
+
+    if (!email || email.length > 254 || !EMAIL_PATTERN.test(email)) {
+      setSubmissionMessage("Enter a valid email address (up to 254 characters).");
+      return;
+    }
+
+    if (note.length > 500) {
+      setSubmissionMessage("Keep your note under 500 characters.");
+      return;
+    }
+
+    if (values.consent !== true) {
+      setSubmissionMessage("Please consent before sending your doodle request.");
+      return;
+    }
+
+    let stripDataUrl: string | null;
+    try {
+      stripDataUrl = window.sessionStorage.getItem(STRIP_STORAGE_KEY);
+    } catch (error) {
+      console.error("Could not access the saved photo strip.", error);
+      setSubmissionMessage("Couldn't access your saved photo strip. Please try again.");
+      return;
+    }
+
+    if (!stripDataUrl?.startsWith("data:image/jpeg;base64,")) {
+      setSubmissionMessage("Your photo strip is missing. Please create it again.");
+      return;
+    }
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+
+    try {
+      const stripResponse = await fetch(stripDataUrl);
+      if (!stripResponse.ok) {
+        throw new Error("Could not read the saved photo strip.");
+      }
+
+      const stripBlob = await stripResponse.blob();
+      if (stripBlob.type !== "image/jpeg" || stripBlob.size === 0) {
+        throw new Error("The saved photo strip is not a valid JPEG.");
+      }
+      if (stripBlob.size > MAX_STRIP_SIZE) {
+        throw new Error("The saved photo strip exceeds the 5 MB limit.");
+      }
+
+      const id = crypto.randomUUID();
+      const stripPath = `${id}.jpg`;
+      const { error: uploadError } = await supabase.storage
+        .from("strips")
+        .upload(stripPath, stripBlob, {
+          contentType: "image/jpeg",
+          upsert: false,
+        });
+
+      if (uploadError) {
+        throw new Error(`Could not upload the photo strip: ${uploadError.message}`);
+      }
+
+      const { error: insertError } = await supabase.from("doodle").insert({
+        id,
+        name,
+        email,
+        note: note || null,
+        consent: true,
+        strip_path: stripPath,
+      });
+
+      if (insertError) {
+        throw new Error(`Could not save the doodle request: ${insertError.message}`);
+      }
+
+      setIsSubmitted(true);
+      const emailFormData = new FormData();
+      emailFormData.set("name", name);
+      emailFormData.set("email", email);
+      emailFormData.set("note", note);
+      emailFormData.set("strip_path", stripPath);
+
+      try {
+        const emailResult = await sendEmail(emailFormData);
+        if (!emailResult.success) {
+          throw new Error(emailResult.message);
+        }
+
+        setEmailSent(true);
+        setSubmissionMessage("Your doodle request was sent successfully.");
+      } catch (error) {
+        console.error("The request was saved, but its email notification failed.", error);
+        setSubmissionMessage(
+          "Your request was saved, but the email notification couldn't be sent. Please contact us if you need confirmation.",
+        );
+      }
+    } catch (error) {
+      console.error("Could not submit the doodle request.", error);
+      setSubmissionMessage("Couldn't send your request. Please try again.");
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <div className="relative mx-4 my-6 w-auto max-w-xl px-4 py-4 text-stone-800 sm:mx-auto sm:w-full">
       <svg aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full"
@@ -48,16 +179,20 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
 
       <Form
         className="relative flex flex-col gap-6 px-5 py-5 sm:gap-8 sm:px-8 sm:py-8"
-        onFinish={(values) => {
-          console.log("Finish:", values);
-        }}
+        onFinish={submitRequest}
       >
         <div className="space-y-2">
           <label htmlFor="doodle-name" className="block font-inter text-l font-semibold sm:text-l">
               <span aria-hidden="true">*</span> Your name,
           </label>
           <Field name="name">
-            <Input id="doodle-name" required autoComplete="name" className={fieldClassName} />
+            <Input
+              id="doodle-name"
+              required
+              maxLength={60}
+              autoComplete="name"
+              className={fieldClassName}
+            />
           </Field>
         </div>
 
@@ -71,6 +206,7 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
               type="email"
               autoComplete="email"
               required
+              maxLength={254}
               className={fieldClassName}
             />
           </Field>
@@ -84,7 +220,9 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
             <Textarea
               id="doodle-notes"
               rows={2}
+              maxLength={500}
               className={`${fieldClassName} resize-y`}
+              placeholder="Can I get stickers on my doodle?"
             />
           </Field>
         </div>
@@ -107,7 +245,28 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
           </div>
         </div>
 
-        <Button>request doodle</Button>
+        {submissionMessage && (
+          <p
+            role={isSubmitted ? "status" : "alert"}
+            className="font-inter text-sm"
+          >
+            {submissionMessage}
+          </p>
+        )}
+
+        <Button
+          type="submit"
+          disabled={isSubmitting || isSubmitted}
+          className="disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting
+            ? "sending request..."
+            : isSubmitted
+              ? emailSent
+                ? "request sent"
+                : "request saved"
+              : "request doodle"}
+        </Button>
       </Form>
     </div>
   );
