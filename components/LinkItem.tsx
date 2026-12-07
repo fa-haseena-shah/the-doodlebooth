@@ -9,7 +9,7 @@ export default function LinkItem() {
         <div>
             <span>
                 <ul className="flex gap-2">
-                    Done by: <Link href="https://www.linkedin.com/in/haseena-shah-1a0a11444/">Haseena Shah</Link>
+                    Done by: <Link href="https://www.linkedin.com/in/haseena-shah-1a0a11444/" target="_blank">Haseena Shah</Link>
                 </ul>
             </span>
         </div>

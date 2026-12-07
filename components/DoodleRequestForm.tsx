@@ -241,7 +241,7 @@ const DoodleRequestForm = ({ onStarClick }: DoodleRequestFormProps) => {
               Do you consent to the artist viewing your photo for the purpose of
               doodling it?
             </label>{" "}
-            (<Link href="/policy" className="underline underline-offset-2">Read privacy policy</Link>)
+            (<Link href="/policy" className="underline underline-offset-2" target="_blank">Read privacy policy</Link>)
           </div>
         </div>
 
