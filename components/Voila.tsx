@@ -154,9 +154,9 @@ export default function Voila() {
     <div className="mx-auto w-full max-w-[680px] px-4">
       <BoilFilter id="boil" />
       <div className="flex justify-center">
-        <div className="flex w-full max-w-[430px] items-end justify-center gap-4">
+        <div className="mx-auto grid w-full max-w-[480px] grid-cols-1 justify-items-center lg:grid-cols-[minmax(48px,1fr)_minmax(0,360px)_minmax(48px,1fr)] lg:items-center">
           <div
-            className="relative isolate min-w-0 w-full max-w-[360px] flex-1"
+            className="relative isolate w-full max-w-[360px] lg:col-start-2 lg:row-start-1"
             style={{ aspectRatio: `1 / ${printerStageHeightRatio}` }}
           >
             <div
@@ -213,7 +213,7 @@ export default function Voila() {
               style={{ zIndex: 0, filter: "url(#boil)" }}
             />
           </div>
-          <div className="mb-1 flex shrink-0 flex-col gap-8">
+          <div className="mt-4 flex flex-row justify-center gap-8 lg:col-start-3 lg:row-start-1 lg:mt-0 lg:flex-col">
             <button
               type="button"
               onClick={() => setShowCaptionForm((visible) => !visible)}
