@@ -6,8 +6,11 @@ import Voila from "@/components/Voila";
 
 export default function Page() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-start font-sans">
-      <main className="w-full min-h-screen bg-[#EBE9E2] overflow-hidden">
+    <div
+      data-page="voila"
+      className="flex min-h-dvh w-full flex-col items-center justify-start bg-[#EBE9E2] font-sans"
+    >
+      <main className="min-h-dvh w-full overflow-hidden bg-[#EBE9E2]">
         <header className="flex justify-center pt-4">
           <DbTitle size="small" />
         </header>
