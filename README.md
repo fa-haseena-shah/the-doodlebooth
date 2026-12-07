@@ -12,13 +12,14 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 - Complete mobile-responsiveness
 
 ## Built With
-* ![Next JS](https://shields.io)
-* ![React](https://shields.io)
-* ![Tailwind CSS](https://shields.io)
-* ![Typescript](https://shields.io)
+* [![Next.js](https://img.shields.io/badge/Next.js-black?logo=next.js&logoColor=white)](#)
+* [![React](https://img.shields.io/badge/React-%2320232a.svg?logo=react&logoColor=%2361DAFB)](#)
+* [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=fff)](#)
+* [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-%2338B2AC.svg?logo=tailwind-css&logoColor=white)](#)
+* [![Postgres](https://img.shields.io/badge/Postgres-%23316192.svg?logo=postgresql&logoColor=white)](#)
+* [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=fff)](#)
 
-
-### Demo
+## Demo
 
 ## Getting Started
 To get a local copy up and running follow these simple example steps.
