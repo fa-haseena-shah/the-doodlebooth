@@ -22,7 +22,7 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 ## Demo
 
 ## Getting Started
-To get a local copy up and running follow these simple example steps.
+To get a local copy up and running, follow these simple steps.
 
 ### Prerequisites
 - **Node.js** 20.9 or newer: [Download Node](https://nodejs.org)
@@ -58,6 +58,7 @@ These packages I got off npmjs.com were really helpful and made the process of b
 * [Oreo Doodle Icons & Boil Filter](https://github.com/oreo-design/doodle-icons) by [nicoletangnan](https://github.com/nicoletangnan)
 * [Slide Down Animation](https://tw-elements.com/docs/standard/content-styles/animations/) for Voila pg by [tw-elements](https://tw-elements.com)
 * Policy & Help pages copy written by [Salma](https://www.linkedin.com/in/salma-shah-0b499724a/)
+* [Deployment Documentation](https://nextjs.org/docs/app/getting-started/deploying)
 
 ## License 
 This project is licensed for personal use only. By using this project, you agree to the terms of...
