@@ -1,28 +1,25 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
-const ART = { width: 1080, height: 1620 };
+const ART = { width: 1080, height: 1900 };
+const FRAMES = ["/assets/animation-1.png", "/assets/animation-2.png"];
+const FRAME_INTERVAL_MS = 350;
 
 export function HeroIllustration() {
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const [frameIndex, setFrameIndex] = useState(0);
 
-  // Respect "reduce motion": show the still first frame instead of playing.
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      const video = videoRef.current;
-      if (!video) return;
-      if (query.matches) {
-        video.pause();
-        video.currentTime = 0;
-      } else {
-        video.play().catch(() => {});
-      }
-    };
-    apply();
-    query.addEventListener("change", apply);
-    return () => query.removeEventListener("change", apply);
+
+    if (query.matches) return;
+
+    const intervalId = window.setInterval(() => {
+      setFrameIndex((currentIndex) => (currentIndex + 1) % FRAMES.length);
+    }, FRAME_INTERVAL_MS);
+
+    return () => window.clearInterval(intervalId);
   }, []);
 
   return (
@@ -32,20 +29,16 @@ export function HeroIllustration() {
       className="mx-auto w-full max-w-[380px]"
       style={{ aspectRatio: `${ART.width} / ${ART.height}` }}
     >
-      <video
-        ref={videoRef}
-        className="size-full"
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
-        poster="/hero/illustration-poster.png"
-        aria-hidden
-      >
-        <source src="/assets/illustration.webm" type="video/webm" />
-        <source src="/assets/illustration.mp4" type="video/mp4" />
-      </video>
+      <Image
+        key={FRAMES[frameIndex]}
+        src={FRAMES[frameIndex]}
+        alt=""
+        width={ART.width}
+        height={ART.height}
+        priority
+        unoptimized
+        className="size-full object-fill"
+      />
     </div>
   );
 }

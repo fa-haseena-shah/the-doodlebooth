@@ -14,7 +14,7 @@ export default function BtmNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="mt-5 flex w-full justify-center px-2 py-4 font-inter text-[11px] font-semibold tracking-[1px] text-stone-800 sm:text-xs sm:tracking-[1.5px] md:text-sm md:tracking-[2px]">
+    <nav className="mt-5 flex w-full justify-center px-2 py-4 font-inter text-[11px] font-semibold tracking-[1px] text-stone-800 sm:text-m sm:tracking-[1.5px] md:text-sm md:tracking-[2px]">
         <div>
             <div>
                 <span>
