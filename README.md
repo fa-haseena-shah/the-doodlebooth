@@ -11,18 +11,46 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 - Get a hand-drawn version back in a day or two,
 - Complete mobile-responsiveness
 
-## Demo
+## Built With
+* ![Next JS](https://shields.io)
+* ![React](https://shields.io)
+* ![Tailwind CSS](https://shields.io)
+* ![Typescript](https://shields.io)
+
+
+### Demo
 
 ## Getting Started
+To get a local copy up and running follow these simple example steps.
 
 ### Prerequisites
-
+- **Node.js** 20.9 or newer: [Download Node](https://nodejs.org)
+- **Git**: [Download Git](https://git-scm.com/install/)
+- **Supabase** account (Optional): [Sign Up](https://supabase.com)
+  
 ### Installation
+1. Open terminal in your project folder
+   ```bash
+   git clone https://github.com/fa-haseena-shah/the-doodlebooth.git
+   cd doodlebooth
+   ```
+
+2. Install dependencies
+   ```bash
+   npm install
+   ```
+
+3. Start the development server
+   ```bash
+   npm run dev
+   ```
+
+* Afterwards, open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Behind The DoodleBooth
-A fun-fact about me is that I love photobooths and even more, caricatures and doodles. They both feel like such a perfect souvenir to capture the memory of special moment. Hence, this project was born as the child of the two things I love, combined with my professional interest in building software.
+A fun-fact about me is that I love photobooths and even more, caricatures and doodles. They both feel like such a perfect souvenir to capture the memory of special moment. This project combines the two things I love with my professional interest in building software.
 
-## Acknowledgements
+### Acknowledgements
 
 ## License 
 
