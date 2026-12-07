@@ -20,6 +20,7 @@ A wiggly, scribbly,  and completely hand-illustrated photobooth web application 
 * [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?logo=supabase&logoColor=fff)](#)
 
 ## Demo
+[https://the-doodlebooth.vercel.app/](https://the-doodlebooth.vercel.app/)
 
 ## Getting Started
 To get a local copy up and running, follow these simple steps.
@@ -59,6 +60,7 @@ These packages I got off npmjs.com were really helpful and made the process of b
 * [Slide Down Animation](https://tw-elements.com/docs/standard/content-styles/animations/) for Voila pg by [tw-elements](https://tw-elements.com)
 * Policy & Help pages copy written by [Salma](https://www.linkedin.com/in/salma-shah-0b499724a/)
 * [Deployment Documentation](https://nextjs.org/docs/app/getting-started/deploying)
+* [How To Deploy A NextJS App To Vercel](https://www.youtube.com/watch?v=kXtWjQowvVw) by [PedroTech](https://www.youtube.com/@PedroTechnologies)
 
 ## License 
 This project is licensed for personal use only. By using this project, you agree to the terms of...
