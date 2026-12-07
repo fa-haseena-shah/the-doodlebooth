@@ -1,6 +1,6 @@
 # DoodleBooth 📸
 
-A wiggly, scribbly,  and completely hand-illustrated photobooth web application built with Next.js, Typescript, React, Tailwind CSS and Supabase. Caption your photos to remember the moment and download your strip. You can also get your photo strip turned into a hand-drawn doodle by an artist (aka me).
+A wiggly, scribbly,  and completely hand-illustrated photobooth web application built with Next.js, Typescript, React, Tailwind CSS and Supabase. Caption your photos to remember the moment and download your strip. You can also get your photo strip turned into a hand-drawn doodle by an artist, aka me :)
 
 ## Features
 - Live camera preview with countdown and flash before capture,
@@ -52,7 +52,17 @@ To get a local copy up and running follow these simple example steps.
 A fun-fact about me is that I love photobooths and even more, caricatures and doodles. They both feel like such a perfect souvenir to capture the memory of special moment. This project combines the two things I love with my professional interest in building software.
 
 ### Acknowledgements
+These packages I got off npmjs.com were really helpful and made the process of building this project much more efficient, and would like to give credit to them.
+* [RC Form Component](https://www.npmjs.com/package/@rc-component/form) by [lia-jia-nan](https://github.com/li-jia-nan)
+* [React Webcam](https://www.npmjs.com/package/react-webcam) by [mozziemorris](https://github.com/mozmorris)
+* [Oreo Doodle Icons & Boil Filter](https://github.com/oreo-design/doodle-icons) by [nicoletangnan](https://github.com/nicoletangnan)
+* [Slide Down Animation](https://tw-elements.com/docs/standard/content-styles/animations/) for Voila pg by [tw-elements](https://tw-elements.com)
+* Policy & Help pages copy written by [Salma](https://www.linkedin.com/in/salma-shah-0b499724a/)
 
 ## License 
+This project is licensed for personal use only. By using this project, you agree to the terms of...
+- Commercial use is strictly prohibited.
+- Any of this code cannot be sold, distributed or used for commercial purposes.
 
 ## Contact
+[@haseena2d on X](https://x.com/haseena2d) 𖥔 [fa.haseenashah@gmail.com](mailto:fa.haseenashah@gmail.com) 𖥔 [LinkedIn](https://www.linkedin.com/in/haseena-shah-1a0a11444/)
