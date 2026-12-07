@@ -111,40 +111,86 @@ export default function Voila() {
   }
 
   async function downloadStrip(event: MouseEvent<HTMLAnchorElement>) {
-    if (!captionText || !frame || !stripUrl) return;
     event.preventDefault();
     setDownloadError(null);
+    if (!frame || !stripUrl) return;
 
     try {
-      const sourceImage = new window.Image();
-      sourceImage.src = stripUrl;
-      await sourceImage.decode();
+      let imageBlob: Blob;
 
-      const canvas = document.createElement("canvas");
-      canvas.width = frame.width;
-      canvas.height = frame.height;
-      const context = canvas.getContext("2d");
-      if (!context) throw new Error("Canvas not supported");
+      if (captionText) {
+        const sourceImage = new window.Image();
+        sourceImage.src = stripUrl;
+        await sourceImage.decode();
 
-      context.drawImage(sourceImage, 0, 0, frame.width, frame.height);
-      const fontFamily =
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--font-family-fa")
-          .trim() || "cursive";
-      await document.fonts.load(`${captionSize}px ${fontFamily}`);
-      context.font = `${captionSize}px ${fontFamily}`;
-      context.textAlign = "center";
-      context.textBaseline = "middle";
-      context.fillStyle = "#292524";
-      context.fillText(captionText, frame.width / 2, footerY, maxCaptionWidth);
+        const canvas = document.createElement("canvas");
+        canvas.width = frame.width;
+        canvas.height = frame.height;
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("Canvas not supported");
 
+        context.drawImage(sourceImage, 0, 0, frame.width, frame.height);
+        const fontFamily =
+          getComputedStyle(document.documentElement)
+            .getPropertyValue("--font-family-fa")
+            .trim() || "cursive";
+        await document.fonts.load(`${captionSize}px ${fontFamily}`);
+        context.font = `${captionSize}px ${fontFamily}`;
+        context.textAlign = "center";
+        context.textBaseline = "middle";
+        context.fillStyle = "#292524";
+        context.fillText(captionText, frame.width / 2, footerY, maxCaptionWidth);
+
+        imageBlob = await new Promise<Blob>((resolve, reject) => {
+          canvas.toBlob(
+            (blob) => {
+              if (blob) resolve(blob);
+              else reject(new Error("Could not encode the photo strip."));
+            },
+            "image/jpeg",
+            0.92,
+          );
+        });
+      } else {
+        const response = await fetch(stripUrl);
+        if (!response.ok) throw new Error("Could not load the photo strip.");
+        imageBlob = await response.blob();
+      }
+
+      if (imageBlob.type !== "image/jpeg" || imageBlob.size === 0) {
+        throw new Error("The photo strip is not a valid JPEG.");
+      }
+
+      const file = new File([imageBlob], "doodlebooth-strip.jpg", {
+        type: "image/jpeg",
+      });
+      const canShareFile =
+        window.matchMedia("(pointer: coarse)").matches &&
+        typeof navigator.share === "function" &&
+        typeof navigator.canShare === "function" &&
+        navigator.canShare({ files: [file] });
+
+      if (canShareFile) {
+        try {
+          await navigator.share({ files: [file], title: "DoodleBooth photo strip" });
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") return;
+          console.error("Could not open the photo sharing options.", error);
+        }
+      }
+
+      const objectUrl = URL.createObjectURL(imageBlob);
       const downloadLink = document.createElement("a");
-      downloadLink.href = canvas.toDataURL("image/jpeg", 0.92);
+      downloadLink.href = objectUrl;
       downloadLink.download = "doodlebooth-strip.jpg";
+      document.body.appendChild(downloadLink);
       downloadLink.click();
+      downloadLink.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60_000);
     } catch (error) {
-      console.error("Could not export the captioned photo strip.", error);
-      setDownloadError("couldn't prepare the captioned strip. please try again.");
+      console.error("Could not download the photo strip.", error);
+      setDownloadError("couldn't download the strip. please try again.");
     }
   }
 

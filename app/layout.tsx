@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next"
 import { Cedarville_Cursive, Send_Flowers, Inter  } from "next/font/google";
 import localFont from 'next/font/local';
 import "./globals.css";
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </head>
       <body className="min-h-full flex flex-col bg-[#F5F4EC]">{children}</body>
+      <Analytics />
     </html>
   );
 }
