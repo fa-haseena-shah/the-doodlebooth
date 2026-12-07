@@ -30,7 +30,7 @@ const credits = [
 export default function AboutPage() {
   return (
     <InfoPageLayout title="ABOUT + CREDITS" titleIcon={<DoodleIcon name="hearts" boilId="boil" size={40} className="shrink-0" />}>
-      <div className="mx-auto w-full mt-5 max-w-[280px] text-justify text-xs leading-[1.5] tracking-[0.3px] text-stone-800 sm:max-w-[440px] sm:text-sm lg:max-w-[520px] lg:text-base">
+      <div className="mx-auto w-full mt-5 max-w-70 text-justify text-xs leading-normal tracking-[0.3px] text-stone-800 sm:max-w-[440px] sm:text-sm lg:max-w-[520px] lg:text-base">
         <p>
           Hey! I&apos;m Haseena. A fun-fact about me is that I love photobooths
           and even more, caricatures and doodles. They both feel like such a
@@ -39,7 +39,8 @@ export default function AboutPage() {
           professional interest in building software. I&apos;m still working
           on the filters and trying out new features in customizing the final
           strips. I hope you all love using this website as much as I enjoyed
-          building it. Thank you for using DoodleBooth! <span aria-hidden="true">♡</span>
+          building it. Thank you for using DoodleBooth! <span aria-hidden="true">💘</span>&nbsp;<br /><br />
+          Read the technical details <a href="https://github.com/fa-haseena-shah/the-doodlebooth"><strong>here</strong></a>.
         </p>
         <Image
           src="/assets/divider.png"

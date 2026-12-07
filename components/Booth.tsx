@@ -57,7 +57,7 @@ export default function Booth() {
       router.push("/voila");
     } catch (error) {
       console.error("Could not create or save the photo strip.", error);
-      setMessage("sorry, the machine broke went printing your strip. please try again (its free).");
+      setMessage("Sorry, the machine broke went printing your strip. Please try again.");
       setPhase("setup");
     }
   }
@@ -69,7 +69,7 @@ export default function Booth() {
     if (mode === "upload") {
       const fileInput = fileInputRef.current;
       if (!fileInput) {
-        setMessage("file picker is unavailable...please try again.");
+        setMessage("File picker is unavailable...please try again.");
         return;
       }
       fileInput.click();
@@ -98,13 +98,13 @@ export default function Booth() {
     } catch (error) {
       console.error("Could not capture a photo.", error);
       setCount(null);
-      setMessage("something went wrong with the camera.");
+      setMessage("Something went wrong with the camera.");
       setPhase("setup");
       return;
     }
 
     if (shots.length !== stripCount) {
-      setMessage("camera could not capture you! please try again.");
+      setMessage("Camera could not capture you! Please try again.");
       setPhase("setup");
       return;
     }
@@ -118,7 +118,7 @@ export default function Booth() {
     if (files.length === 0) return;
 
     if (files.length !== stripCount) {
-      setMessage(`you can choose ${stripCount} photo${stripCount === 1 ? "" : "s"}.`);
+      setMessage(`You can choose ${stripCount} photo${stripCount === 1 ? "" : "s"}.`);
       return;
     }
 
@@ -156,7 +156,7 @@ export default function Booth() {
                 setCameraReady(false);
                 setCount(null);
                 setMessage(
-                  "you denied camera access? :p",
+                  "Camera access was denied",
                 );
                 setPhase("idle");
               }}
@@ -185,13 +185,13 @@ export default function Booth() {
 
           {phase === "setup" && mode === "take" && !cameraReady && (
             <p className="relative z-10 px-4 text-center">
-              allow camera access to begin…
+              Allow camera access to begin…
             </p>
           )}
 
           {phase === "setup" && mode === "upload" && (
             <p className="relative z-10 px-4 text-center">
-              make your selections, then press start to choose {stripCount} photo
+              Make your selections, then press start to choose {stripCount} photo
               {stripCount === 1 ? "" : "s"}.
             </p>
           )}
@@ -208,7 +208,7 @@ export default function Booth() {
 
           {phase === "processing" && (
             <p className="relative z-10 bg-eggshell/90 px-3 py-2 text-center">
-              printing your photo strip…
+              Printing your photo strip…
             </p>
           )}
 
